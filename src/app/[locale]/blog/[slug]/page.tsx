@@ -1,3 +1,4 @@
+import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -22,6 +23,7 @@ import { firstParagraphOf, headingsOf } from "@/lib/content";
 import { displayRole, pick } from "@/lib/members";
 import { absoluteUrl, buildAlternates, clampDescription, openGraphBase, orgName, ORG_ID, SITE_URL } from "@/lib/seo";
 import { routing } from "@/i18n/routing";
+import { SHOW_TEAM } from "@/lib/env";
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
@@ -40,6 +42,12 @@ async function importBody(locale: string, slug: string) {
     }
   }
   return await import(`@content/blog/${chain[chain.length - 1]}/${slug}.mdx`);
+}
+
+/** A link to the author's profile; while the team pages are off (SHOW_TEAM), the same content unlinked. */
+function ProfileLink({ slug, rel, className, style, children }: { slug: string; rel?: string; className?: string; style?: CSSProperties; children: ReactNode }) {
+  if (!SHOW_TEAM) return <span style={style}>{children}</span>;
+  return <Link href={`/team/${slug}`} rel={rel} className={className} style={style}>{children}</Link>;
 }
 
 export async function generateMetadata({
@@ -70,8 +78,9 @@ export async function generateMetadata({
       description,
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
-      // article:author is a profile URL: the member's page; a guest author has only a name.
-      authors: author ? [author.member ? await absoluteUrl(`/team/${author.member.slug}`, locale) : author.name] : undefined,
+      // article:author is a profile URL: the member's page; a guest author, or any author while the
+      // team pages are off (SHOW_TEAM), has only a name.
+      authors: author ? [author.member && SHOW_TEAM ? await absoluteUrl(`/team/${author.member.slug}`, locale) : author.name] : undefined,
       section: post.category,
       images,
     },
@@ -129,9 +138,9 @@ export default async function BlogDetailPage({
     const sameAs = [member.linkedin, member.github, member.websiteUrl].filter((u): u is string => Boolean(u));
     blogLd.author = {
       "@type": "Person",
-      "@id": `${memberUrl}#person`,
+      // The profile page (@id, url) only while the team pages are on (SHOW_TEAM); otherwise it is a 404.
+      ...(SHOW_TEAM ? { "@id": `${memberUrl}#person`, url: memberUrl } : {}),
       name: author.name,
-      url: memberUrl,
       jobTitle: await memberJobTitle(member, locale),
       ...(member.photo ? { image: `${SITE_URL}${member.photo}` } : {}),
       memberOf: { "@id": ORG_ID },
@@ -156,13 +165,13 @@ export default async function BlogDetailPage({
     .map((p) => postRowData(p, locale));
 
   const byline = member && author ? (
-    <Link href={`/team/${member.slug}`} rel="author" className="author-link" style={{ display: "inline-flex", alignItems: "center", gap: 14, textDecoration: "none", color: "var(--text)" }}>
+    <ProfileLink slug={member.slug} rel="author" className="author-link" style={{ display: "inline-flex", alignItems: "center", gap: 14, textDecoration: "none", color: "var(--text)" }}>
       <Avatar photo={author.photo} initials={author.initials} size={44} radius={999} fontSize={15} />
       <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.4 }}>
         <span className="al-name" style={{ fontFamily: "var(--font-body-stack)", fontWeight: 700, fontSize: 15 }}>{author.name}</span>
         <span style={{ fontFamily: "var(--font-mono-stack)", fontSize: 12, color: "var(--text-muted)" }}>{displayRole(member, tr)}</span>
       </span>
-    </Link>
+    </ProfileLink>
   ) : author ? (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 14, color: "var(--text)" }}>
       <Avatar photo={author.photo} initials={author.initials} size={44} radius={999} fontSize={15} />
@@ -196,14 +205,16 @@ export default async function BlogDetailPage({
 
           {member && author && (
             <div style={{ marginTop: 40, border: "1px solid var(--border)", borderRadius: 18, background: "var(--bg-elev)", padding: 30, display: "flex", gap: 22, alignItems: "flex-start", flexWrap: "wrap" }}>
-              <Link href={`/team/${member.slug}`} className="author-link" style={{ textDecoration: "none" }}>
+              <ProfileLink slug={member.slug} className="author-link" style={{ textDecoration: "none" }}>
                 <Avatar photo={author.photo} initials={author.initials} size={62} radius={999} fontSize={20} />
-              </Link>
+              </ProfileLink>
               <div style={{ flex: 1, minWidth: 240 }}>
                 <div style={{ fontFamily: "var(--font-mono-stack)", fontSize: 12, letterSpacing: "0.1em", color: "var(--accent)", marginBottom: 6 }}>{t("writtenBy")}</div>
-                <Link href={`/team/${member.slug}`} rel="author" className="author-link" style={{ textDecoration: "none", color: "var(--text)" }}>
-                  <h3 className="al-name" style={{ fontFamily: "var(--font-display-stack)", fontWeight: 700, fontSize: 21, margin: "0 0 4px" }}>{author.name}</h3>
-                </Link>
+                <h3 style={{ fontFamily: "var(--font-display-stack)", fontWeight: 700, fontSize: 21, margin: "0 0 4px" }}>
+                  <ProfileLink slug={member.slug} rel="author" className="author-link" style={{ textDecoration: "none", color: "var(--text)" }}>
+                    <span className="al-name">{author.name}</span>
+                  </ProfileLink>
+                </h3>
                 <div style={{ fontFamily: "var(--font-mono-stack)", fontSize: 12, color: "var(--text-muted)", margin: "0 0 12px" }}>{displayRole(member, tr)}</div>
                 <p style={{ fontFamily: "var(--font-body-stack)", fontSize: 14.5, lineHeight: 1.7, color: "var(--text-muted)", margin: "0 0 16px" }}>{pick(member.bio1, locale)}</p>
                 {/* The author's own profiles: who wrote this, checkable elsewhere (also sameAs in the JSON-LD). */}

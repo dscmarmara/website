@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { isServedLocale, routing } from "@/i18n/routing";
 import { displayRole, getMemberBySlug, getMemberSlugs, initialsOf } from "@/lib/members";
 import { C, Eyebrow, OG_SIZE, OG_TYPE, ogCard, teamPhotoDataUri } from "@/lib/og";
+import { SHOW_TEAM } from "@/lib/env";
 
 export const alt = "DSC Marmara · Data Science Club";
 export const size = OG_SIZE;
@@ -11,7 +12,9 @@ export const contentType = OG_TYPE;
 
 // Rendered at build time for every member in every served locale. An image route lists all its
 // params itself: with only `slug` here, no card was prerendered and every one was a 404.
+// None while the team pages are switched off (SHOW_TEAM): every card is then a 404, like its page.
 export function generateStaticParams() {
+  if (!SHOW_TEAM) return [];
   return routing.locales.filter(isServedLocale).flatMap((locale) => getMemberSlugs().map((slug) => ({ locale, slug })));
 }
 export const dynamicParams = false;

@@ -8,7 +8,7 @@ import { DepartmentAccordions } from "@/components/about/DepartmentAccordions";
 import { DevFlagGate } from "@/components/dev/DevFlagGate";
 import { getMembers, departmentOrder, pick } from "@/lib/members";
 import { ABOUT_FLOW } from "@/lib/constants";
-import { IS_PRODUCTION } from "@/lib/env";
+import { IS_PRODUCTION, SHOW_TEAM } from "@/lib/env";
 import { buildAlternates, pageOpenGraph } from "@/lib/seo";
 import { BreadcrumbLd } from "@/components/seo/BreadcrumbLd";
 
@@ -139,48 +139,50 @@ export default async function AboutPage({
         </DevFlagGate>
       )}
 
-      {/* TEAM */}
-      <section style={{ maxWidth: "var(--maxw)", margin: "0 auto", padding: "96px 24px" }}>
-        <Reveal style={{ marginBottom: 44, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}>
-          <div>
-            <Eyebrow style={{ marginBottom: 12 }}>{t("teamEyebrow")}</Eyebrow>
-            <h2 style={h2Style}>{t("teamTitle")}</h2>
-          </div>
-          <Link href="/team" className="lift-arrow" style={{ fontFamily: "var(--font-body-stack)", fontWeight: 600, fontSize: 15, color: "var(--accent)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}>{t("meetEveryone")}</Link>
-        </Reveal>
+      {/* TEAM: it points at /team, so it goes with the team pages (SHOW_TEAM). */}
+      {SHOW_TEAM && (
+        <section style={{ maxWidth: "var(--maxw)", margin: "0 auto", padding: "96px 24px" }}>
+          <Reveal style={{ marginBottom: 44, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}>
+            <div>
+              <Eyebrow style={{ marginBottom: 12 }}>{t("teamEyebrow")}</Eyebrow>
+              <h2 style={h2Style}>{t("teamTitle")}</h2>
+            </div>
+            <Link href="/team" className="lift-arrow" style={{ fontFamily: "var(--font-body-stack)", fontWeight: 600, fontSize: 15, color: "var(--accent)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}>{t("meetEveryone")}</Link>
+          </Reveal>
 
-        {/* Points at /team rather than repeating the roster here. The long-form
-            block lives on in components/about/AboutTeamRoster.tsx. */}
-        <Reveal
-          className="glow-card"
-          style={{
-            border: "1px solid var(--border)",
-            borderRadius: 20,
-            background: "var(--bg-elev)",
-            padding: "clamp(40px,6vw,64px) 32px",
-            textAlign: "center",
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "center", gap: "clamp(36px,7vw,72px)", flexWrap: "wrap", marginBottom: 30 }}>
-            {[
-              { num: memberCount, label: t("peopleLabel") },
-              { num: departmentCount, label: t("departmentsLabel") },
-            ].map((s) => (
-              <div key={s.label}>
-                <div style={{ fontFamily: "var(--font-display-stack)", fontWeight: 700, fontSize: 40, color: "var(--accent)", lineHeight: 1 }}>{s.num}</div>
-                <div style={{ fontFamily: "var(--font-mono-stack)", fontSize: 12, letterSpacing: "0.12em", color: "var(--text-muted)", marginTop: 9 }}>{s.label}</div>
-              </div>
-            ))}
-          </div>
-          <Link
-            href="/team"
-            className="lift-btn"
-            style={{ display: "inline-flex", alignItems: "center", gap: 9, padding: "14px 28px", borderRadius: 10, background: "var(--grad)", color: "#04190a", fontFamily: "var(--font-body-stack)", fontWeight: 700, fontSize: 15, textDecoration: "none" }}
+          {/* Points at /team rather than repeating the roster here. The long-form
+              block lives on in components/about/AboutTeamRoster.tsx. */}
+          <Reveal
+            className="glow-card"
+            style={{
+              border: "1px solid var(--border)",
+              borderRadius: 20,
+              background: "var(--bg-elev)",
+              padding: "clamp(40px,6vw,64px) 32px",
+              textAlign: "center",
+            }}
           >
-            {t("meetEveryone")}
-          </Link>
-        </Reveal>
-      </section>
+            <div style={{ display: "flex", justifyContent: "center", gap: "clamp(36px,7vw,72px)", flexWrap: "wrap", marginBottom: 30 }}>
+              {[
+                { num: memberCount, label: t("peopleLabel") },
+                { num: departmentCount, label: t("departmentsLabel") },
+              ].map((s) => (
+                <div key={s.label}>
+                  <div style={{ fontFamily: "var(--font-display-stack)", fontWeight: 700, fontSize: 40, color: "var(--accent)", lineHeight: 1 }}>{s.num}</div>
+                  <div style={{ fontFamily: "var(--font-mono-stack)", fontSize: 12, letterSpacing: "0.12em", color: "var(--text-muted)", marginTop: 9 }}>{s.label}</div>
+                </div>
+              ))}
+            </div>
+            <Link
+              href="/team"
+              className="lift-btn"
+              style={{ display: "inline-flex", alignItems: "center", gap: 9, padding: "14px 28px", borderRadius: 10, background: "var(--grad)", color: "#04190a", fontFamily: "var(--font-body-stack)", fontWeight: 700, fontSize: 15, textDecoration: "none" }}
+            >
+              {t("meetEveryone")}
+            </Link>
+          </Reveal>
+        </section>
+      )}
     </>
   );
 }

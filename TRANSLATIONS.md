@@ -74,7 +74,7 @@ Sürümlerin diğer parçaları:
 
 | Dal | Ne için | Görünüş |
 |---|---|---|
-| `preview-development` | Geliştirme, denemeler, çoklu kurulumlar | Önizleme: DEV OPTIONS, sürümler, mağaza, projeler, taslak yazılar açık |
+| `preview-development` | Geliştirme, denemeler, çoklu kurulumlar | Önizleme: DEV OPTIONS, sürümler, mağaza, projeler, ekip sayfaları, taslak yazılar açık |
 | `staging` | Canlının birebir kopyası: son kontrol, küçük düzeltmeler, sadeleştirme, SEO denetimi | Canlı gibi: canlıda kapalı olan her şey burada da kapalı (istisna: taslak yazılar, gözden geçirmek için) |
 | `main` | Canlı site (www.dscmarmara.com.tr) | Canlı |
 
@@ -182,6 +182,11 @@ açıklamalar `messages/*.json` → `metadata.*`'tan gelir (≤ ~160 karakter tu
   3. `src/app/sitemap.ts`'e `"/shop"`'u ekle.
   4. İstenirse ürünler için Product JSON-LD (fiyat, stok) ekle.
   5. Yayından sonra `npm run indexnow`.
+- **Ekip sayfaları kapalı** (`src/lib/env.ts` → `SHOW_TEAM`). Önizlemede açık; staging'de ve canlıda `/team` ve
+  bütün `/team/<üye>` profilleri (paylaşım kartlarıyla) 404. Onlarla birlikte menüdeki "Ekip" linki, Hakkımızda'daki
+  ekip bölümü, site haritasındaki ekip adresleri ve blog yazılarında yazar adından profile giden linkler de kalkar. Yazar
+  adı, fotoğrafı, rolü ve yazının altındaki yazar kutusu kalır. Kod ve `src/data/members.json` yerinde.
+  **Geri açmak için:** `SHOW_TEAM`'i `true` yap (ya da bayrağı kaldır), yayından sonra `npm run indexnow`.
 - **Üye rakamları (KPI) uydurma, şu an kapalı.** Veriler `src/data/members.json` → her üyenin `kpis` listesinde duruyor
   (örn. "16 DASHBOARDS") ama gösterilmiyor; profil sayfasında rakam şeridi de çizilmiyor. Gerçek rakamlar girilince
   `src/app/[locale]/team/[slug]/page.tsx`'teki `SHOW_KPIS`'i `true` yap, şerit geri gelir.

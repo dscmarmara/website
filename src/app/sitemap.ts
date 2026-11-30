@@ -3,6 +3,7 @@ import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { hreflangUrls, SITE_URL } from "@/lib/seo";
 import { getMemberSlugs } from "@/lib/members";
+import { SHOW_TEAM } from "@/lib/env";
 import { getPostSlugs, getPostBySlug } from "@/lib/posts";
 
 async function entry(
@@ -19,10 +20,11 @@ async function entry(
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
-  for (const href of ["/", "/about", "/team", "/blog", "/contact"]) {
+  for (const href of ["/", "/about", ...(SHOW_TEAM ? ["/team"] : []), "/blog", "/contact"]) {
     entries.push(await entry(href));
   }
-  for (const slug of getMemberSlugs()) {
+  // The team pages are a 404 while switched off (SHOW_TEAM).
+  for (const slug of SHOW_TEAM ? getMemberSlugs() : []) {
     entries.push(await entry(`/team/${slug}`));
   }
   for (const slug of getPostSlugs()) {

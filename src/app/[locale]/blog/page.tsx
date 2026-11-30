@@ -7,6 +7,7 @@ import { BlogFilter } from "@/components/blog/BlogFilter";
 import type { PostRowData } from "@/components/cards/PostRow";
 import { getAllPosts, getFeaturedPost, getPostAuthor, postRowData } from "@/lib/posts";
 import { displayRole } from "@/lib/members";
+import { SHOW_TEAM } from "@/lib/env";
 import { buildAlternates, pageOpenGraph } from "@/lib/seo";
 import { ClientMessages } from "@/components/i18n/ClientMessages";
 import { BreadcrumbLd } from "@/components/seo/BreadcrumbLd";
@@ -63,7 +64,7 @@ export default async function BlogPage({
             </div>
             <h2 style={{ fontFamily: "var(--font-display-stack)", fontWeight: 700, fontSize: "clamp(28px,4.4vw,46px)", lineHeight: 1.1, margin: "0 0 18px" }}>{featured.title}</h2>
             <p style={{ fontFamily: "var(--font-body-stack)", fontSize: 18, lineHeight: 1.7, color: "var(--text-muted)", margin: "0 0 22px", maxWidth: "62ch" }}>{featured.excerpt}</p>
-            {featuredAuthor?.member ? (
+            {SHOW_TEAM && featuredAuthor?.member ? (
               <Link
                 href={`/team/${featuredAuthor.member.slug}`}
                 className="author-link"
@@ -74,10 +75,11 @@ export default async function BlogPage({
                 <span style={{ fontFamily: "var(--font-mono-stack)", fontSize: 12, color: "var(--text-muted)" }}>{displayRole(featuredAuthor.member, tr)}</span>
               </Link>
             ) : featuredAuthor ? (
-              /* Not on the team (anymore): name only, no profile to link to. */
+              /* Not on the team (anymore), or the team pages are off (SHOW_TEAM): no profile to link to. */
               <span style={{ display: "inline-flex", alignItems: "center", gap: 12, color: "var(--text)" }}>
                 <Avatar photo={featuredAuthor.photo} initials={featuredAuthor.initials} size={40} radius={999} fontSize={14} />
                 <span style={{ fontFamily: "var(--font-body-stack)", fontWeight: 700, fontSize: 14 }}>{featuredAuthor.name}</span>
+                {featuredAuthor.member && <span style={{ fontFamily: "var(--font-mono-stack)", fontSize: 12, color: "var(--text-muted)" }}>{displayRole(featuredAuthor.member, tr)}</span>}
               </span>
             ) : null}
           </div>

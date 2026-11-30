@@ -11,7 +11,7 @@ export interface PostRowData {
   category: string;
   date: string;
   readingTime: string;
-  /** Member slug; absent for an author who isn't on the team (shown unlinked). */
+  /** Member slug; absent for an author who isn't on the team, or while the team pages are off (shown unlinked). */
   authorSlug?: string;
   authorName?: string;
   authorInitials?: string;

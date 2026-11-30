@@ -8,7 +8,7 @@ import {
 import { DEPARTMENTS } from "@/lib/constants";
 import { routing } from "@/i18n/routing";
 import { readEntry, slugsOf } from "@/lib/content";
-import { SHOW_DRAFTS } from "@/lib/env";
+import { SHOW_DRAFTS, SHOW_TEAM } from "@/lib/env";
 import type { PostRowData } from "@/components/cards/PostRow";
 
 export { localeChain } from "@/lib/content";
@@ -90,7 +90,8 @@ export function postRowData(p: Post, locale: string): PostRowData {
     category: p.category,
     date: p.date,
     readingTime: p.readingTime,
-    authorSlug: a?.member?.slug,
+    // No profile to link to while the team pages are switched off (SHOW_TEAM): the row shows the name unlinked.
+    authorSlug: SHOW_TEAM ? a?.member?.slug : undefined,
     authorName: a?.name,
     authorInitials: a?.initials,
     authorPhoto: a?.photo,

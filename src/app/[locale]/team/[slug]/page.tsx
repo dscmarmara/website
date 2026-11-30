@@ -28,6 +28,9 @@ import { getPostsByAuthor } from "@/lib/posts";
 import { skillLabel } from "@/lib/skills";
 import { buildAlternates, clampDescription, openGraphBase, ORG_ID, SITE_URL } from "@/lib/seo";
 import { routing } from "@/i18n/routing";
+import { SHOW_TEAM } from "@/lib/env";
+
+// Switched off for now: open on previews, a 404 on staging and the live site (SHOW_TEAM in src/lib/env.ts).
 
 /**
  * Member KPI figures are switched off until the numbers are confirmed, and
@@ -47,6 +50,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/team/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;
+  if (!SHOW_TEAM) return {};
   const m = getMemberBySlug(slug);
   if (!m) return {};
   const t = await getTranslations({ locale, namespace: "metadata" });
@@ -73,6 +77,7 @@ export async function generateMetadata({
 export default async function MemberPage({
   params,
 }: PageProps<"/[locale]/team/[slug]">) {
+  if (!SHOW_TEAM) notFound();
   const { locale, slug } = await params;
   const m = getMemberBySlug(slug);
   if (!m) notFound();

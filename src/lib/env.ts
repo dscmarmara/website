@@ -26,6 +26,15 @@ export const IS_STAGING = SITE_STAGE === "staging";
 export const SHOW_SHOP = SITE_STAGE === "preview";
 
 /**
+ * The team pages (/team and every /team/<slug> profile, with their share cards), switched off for
+ * now: open on previews, a 404 on staging and the live site. With them go the menu link, the
+ * team section on /about, the sitemap entries and the links from blog bylines to member profiles
+ * (the name, photo and role stay). The code and members.json stay as they are; to bring the pages
+ * back set this to true (or remove it).
+ */
+export const SHOW_TEAM = SITE_STAGE === "preview";
+
+/**
  * Draft posts (`draft: true` in the frontmatter): listed and served, with a "Draft" notice, on
  * previews and on staging, so a post can be reviewed there as it will look live (template, SEO
  * tags); never on the live site (not listed, not in the sitemap, the URL is a 404). Publishing
