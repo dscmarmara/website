@@ -74,7 +74,7 @@ Sürümlerin diğer parçaları:
 
 | Dal | Ne için | Görünüş |
 |---|---|---|
-| `preview-development` | Geliştirme, denemeler, çoklu kurulumlar | Önizleme: DEV OPTIONS, sürümler, mağaza, projeler, ekip sayfaları, Hakkımızda, taslak yazılar açık |
+| `preview-development` | Geliştirme, denemeler, çoklu kurulumlar | Önizleme: DEV OPTIONS, sürümler, mağaza, projeler, ekip sayfaları, Hakkımızda, ana sayfa departmanları, taslak yazılar açık |
 | `staging` | Canlının birebir kopyası: son kontrol, küçük düzeltmeler, sadeleştirme, SEO denetimi | Canlı gibi: canlıda kapalı olan her şey burada da kapalı (istisna: taslak yazılar, gözden geçirmek için) |
 | `main` | Canlı site (www.dscmarmara.com.tr) | Canlı |
 
@@ -192,6 +192,9 @@ açıklamalar `messages/*.json` → `metadata.*`'tan gelir (≤ ~160 karakter tu
   gidiyor), ana sayfadaki "hikâyemizi oku" linki ve site haritasındaki adres de kalkar. Ana sayfadaki departman kartları
   kalır, sadece tıklanmaz. Kod yerinde.
   **Geri açmak için:** `SHOW_ABOUT`'u `true` yap (ya da bayrağı kaldır), yayından sonra `npm run indexnow`.
+- **Ana sayfadaki departmanlar bölümü kapalı** (`src/lib/env.ts` → `SHOW_HOME_DEPARTMENTS`). "Tek kulüp, üretmenin
+  altı yolu" başlığı ve altı departman kartı önizlemede görünür, staging'de ve canlıda yok. Kod ve
+  `HOME_DEPARTMENTS` (`src/lib/constants.ts`) yerinde. **Geri açmak için:** bayrağı `true` yap (ya da kaldır).
 - **Üye rakamları (KPI) uydurma, şu an kapalı.** Veriler `src/data/members.json` → her üyenin `kpis` listesinde duruyor
   (örn. "16 DASHBOARDS") ama gösterilmiyor; profil sayfasında rakam şeridi de çizilmiyor. Gerçek rakamlar girilince
   `src/app/[locale]/team/[slug]/page.tsx`'teki `SHOW_KPIS`'i `true` yap, şerit geri gelir.

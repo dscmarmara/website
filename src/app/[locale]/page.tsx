@@ -11,7 +11,7 @@ import { DepartmentCard } from "@/components/cards/DepartmentCard";
 import { pick } from "@/lib/members";
 import { HOME_STATS, HOME_DEPARTMENTS } from "@/lib/constants";
 import { buildAlternates, pageOpenGraph } from "@/lib/seo";
-import { IS_PRODUCTION, SHOW_ABOUT } from "@/lib/env";
+import { IS_PRODUCTION, SHOW_ABOUT, SHOW_HOME_DEPARTMENTS } from "@/lib/env";
 import { getFeaturedProjects } from "@/lib/projects";
 
 export async function generateMetadata({
@@ -179,19 +179,21 @@ export default async function HomePage({
         </section>
       )}
 
-      {/* DEPARTMENTS */}
-      <section style={{ maxWidth: "var(--maxw)", margin: "0 auto", padding: "96px 24px" }}>
-        <Reveal style={{ textAlign: "center", marginBottom: 52 }}>
-          <Eyebrow style={{ marginBottom: 12 }}>{t("deptEyebrow")}</Eyebrow>
-          <h2 style={{ ...h2Style, margin: "0 auto 14px", maxWidth: "18ch" }}>{t("deptTitle")}</h2>
-          <p style={{ fontFamily: "var(--font-body-stack)", fontSize: 16, lineHeight: 1.6, color: "var(--text-muted)", maxWidth: "54ch", margin: "0 auto" }}>{t("deptSub")}</p>
-        </Reveal>
-        <div className="dsc-grid-3" style={{ gap: 22 }}>
-          {HOME_DEPARTMENTS.map((d) => (
-            <DepartmentCard key={d.no} no={d.no} name={d.name} desc={pick(d.desc, locale)} />
-          ))}
-        </div>
-      </section>
+      {/* DEPARTMENTS: switched off on staging and the live site (SHOW_HOME_DEPARTMENTS). */}
+      {SHOW_HOME_DEPARTMENTS && (
+        <section style={{ maxWidth: "var(--maxw)", margin: "0 auto", padding: "96px 24px" }}>
+          <Reveal style={{ textAlign: "center", marginBottom: 52 }}>
+            <Eyebrow style={{ marginBottom: 12 }}>{t("deptEyebrow")}</Eyebrow>
+            <h2 style={{ ...h2Style, margin: "0 auto 14px", maxWidth: "18ch" }}>{t("deptTitle")}</h2>
+            <p style={{ fontFamily: "var(--font-body-stack)", fontSize: 16, lineHeight: 1.6, color: "var(--text-muted)", maxWidth: "54ch", margin: "0 auto" }}>{t("deptSub")}</p>
+          </Reveal>
+          <div className="dsc-grid-3" style={{ gap: 22 }}>
+            {HOME_DEPARTMENTS.map((d) => (
+              <DepartmentCard key={d.no} no={d.no} name={d.name} desc={pick(d.desc, locale)} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* CTA STRIP */}
       <section style={{ borderTop: "1px solid var(--border)", position: "relative", overflow: "hidden" }}>

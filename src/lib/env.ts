@@ -43,6 +43,13 @@ export const SHOW_TEAM = SITE_STAGE === "preview";
 export const SHOW_ABOUT = SITE_STAGE === "preview";
 
 /**
+ * The home page's departments section (heading and the six department cards), switched off for
+ * now: shown on previews, left out on staging and the live site. The code and HOME_DEPARTMENTS
+ * stay as they are; to bring it back set this to true (or remove it).
+ */
+export const SHOW_HOME_DEPARTMENTS = SITE_STAGE === "preview";
+
+/**
  * Draft posts (`draft: true` in the frontmatter): listed and served, with a "Draft" notice, on
  * previews and on staging, so a post can be reviewed there as it will look live (template, SEO
  * tags); never on the live site (not listed, not in the sitemap, the URL is a 404). Publishing
