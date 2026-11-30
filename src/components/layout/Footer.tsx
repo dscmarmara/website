@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { SOCIALS, departmentAnchor } from "@/lib/constants";
-import { SHOW_SHOP } from "@/lib/env";
+import { SHOW_ABOUT, SHOW_SHOP } from "@/lib/env";
 import {
   SocialLink,
   LinkedInIcon,
@@ -17,7 +17,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer__line" />
-      <div className="footer-grid site-footer__grid" style={{ gridTemplateColumns: "1.6fr 1fr 1fr" }}>
+      <div className="footer-grid site-footer__grid" style={{ gridTemplateColumns: SHOW_ABOUT ? "1.6fr 1fr 1fr" : "1.6fr 1fr" }}>
         <div>
           <Link className="site-footer__brand" href="/" aria-label="Data Science Club">
             {/* width/height: the SVG viewBox ratio, so its width is reserved before it loads (CSS sets the size). */}
@@ -38,22 +38,25 @@ export function Footer() {
           <h2 className="site-footer__heading">{t("exploreTitle")}</h2>
           <div className="site-footer__list">
             <Link className="dsc-foot-link author-link site-footer__link" href="/" style={{ color: "var(--text-muted)" }}>{t("linkHome")}</Link>
-            <Link className="dsc-foot-link author-link site-footer__link" href="/about" style={{ color: "var(--text-muted)" }}>{t("linkAbout")}</Link>
+            {SHOW_ABOUT && <Link className="dsc-foot-link author-link site-footer__link" href="/about" style={{ color: "var(--text-muted)" }}>{t("linkAbout")}</Link>}
             <Link className="dsc-foot-link author-link site-footer__link" href="/blog" style={{ color: "var(--text-muted)" }}>{t("linkBlog")}</Link>
             {SHOW_SHOP && <Link className="dsc-foot-link author-link site-footer__link" href="/shop" style={{ color: "var(--text-muted)" }}>{t("linkShop")}</Link>}
             <Link className="dsc-foot-link author-link site-footer__link" href="/contact" style={{ color: "var(--text-muted)" }}>{t("linkContact")}</Link>
           </div>
         </div>
 
-        <div>
-          <h2 className="site-footer__heading">{t("departmentsTitle")}</h2>
-          <div className="site-footer__list">
-            {/* Each opens its own accordion on /about (OpenDepartmentOnHash). */}
-            {FOOT_DEPARTMENTS.map((d) => (
-              <Link key={d} className="dsc-foot-link author-link site-footer__link" href={`/about#${departmentAnchor(d)}`} style={{ color: "var(--text-muted)" }}>{d}</Link>
-            ))}
+        {/* Links into /about, so the column goes with it (SHOW_ABOUT). */}
+        {SHOW_ABOUT && (
+          <div>
+            <h2 className="site-footer__heading">{t("departmentsTitle")}</h2>
+            <div className="site-footer__list">
+              {/* Each opens its own accordion on /about (OpenDepartmentOnHash). */}
+              {FOOT_DEPARTMENTS.map((d) => (
+                <Link key={d} className="dsc-foot-link author-link site-footer__link" href={`/about#${departmentAnchor(d)}`} style={{ color: "var(--text-muted)" }}>{d}</Link>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="site-footer__bottom">

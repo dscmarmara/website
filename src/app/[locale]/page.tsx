@@ -11,7 +11,7 @@ import { DepartmentCard } from "@/components/cards/DepartmentCard";
 import { pick } from "@/lib/members";
 import { HOME_STATS, HOME_DEPARTMENTS } from "@/lib/constants";
 import { buildAlternates, pageOpenGraph } from "@/lib/seo";
-import { IS_PRODUCTION } from "@/lib/env";
+import { IS_PRODUCTION, SHOW_ABOUT } from "@/lib/env";
 import { getFeaturedProjects } from "@/lib/projects";
 
 export async function generateMetadata({
@@ -145,9 +145,12 @@ export default async function HomePage({
           <Reveal style={{ display: "flex", flexDirection: "column", gap: 22 }}>
             <p style={{ fontFamily: "var(--font-body-stack)", fontSize: 17, lineHeight: 1.75, color: "var(--text-muted)", margin: 0 }}>{t("whoP1")}</p>
             <p style={{ fontFamily: "var(--font-body-stack)", fontSize: 17, lineHeight: 1.75, color: "var(--text-muted)", margin: 0 }}>{t("whoP2")}</p>
-            <Link href="/about" className="lift-arrow" style={{ fontFamily: "var(--font-body-stack)", fontWeight: 600, fontSize: 15, color: "var(--accent)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8, width: "fit-content" }}>
-              {t("readStory")}
-            </Link>
+            {/* The about page is switched off on staging and the live site (SHOW_ABOUT). */}
+            {SHOW_ABOUT && (
+              <Link href="/about" className="lift-arrow" style={{ fontFamily: "var(--font-body-stack)", fontWeight: 600, fontSize: 15, color: "var(--accent)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8, width: "fit-content" }}>
+                {t("readStory")}
+              </Link>
+            )}
           </Reveal>
         </div>
       </section>

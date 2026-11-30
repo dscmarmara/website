@@ -35,6 +35,14 @@ export const SHOW_SHOP = SITE_STAGE === "preview";
 export const SHOW_TEAM = SITE_STAGE === "preview";
 
 /**
+ * The about page (/about), switched off for now: open on previews, a 404 on staging and the
+ * live site. With it go the menu and footer links, the footer's department links (/about#…),
+ * the home page's "read our story" link and the department cards' link (the cards stay, unlinked)
+ * and the sitemap entry. The code stays as it is; to bring the page back set this to true (or remove it).
+ */
+export const SHOW_ABOUT = SITE_STAGE === "preview";
+
+/**
  * Draft posts (`draft: true` in the frontmatter): listed and served, with a "Draft" notice, on
  * previews and on staging, so a post can be reviewed there as it will look live (template, SEO
  * tags); never on the live site (not listed, not in the sitemap, the URL is a 404). Publishing

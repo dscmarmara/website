@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageHero } from "@/components/common/PageHero";
@@ -8,14 +9,17 @@ import { DepartmentAccordions } from "@/components/about/DepartmentAccordions";
 import { DevFlagGate } from "@/components/dev/DevFlagGate";
 import { getMembers, departmentOrder, pick } from "@/lib/members";
 import { ABOUT_FLOW } from "@/lib/constants";
-import { IS_PRODUCTION, SHOW_TEAM } from "@/lib/env";
+import { IS_PRODUCTION, SHOW_ABOUT, SHOW_TEAM } from "@/lib/env";
 import { buildAlternates, pageOpenGraph } from "@/lib/seo";
 import { BreadcrumbLd } from "@/components/seo/BreadcrumbLd";
+
+// Switched off for now: open on previews, a 404 on staging and the live site (SHOW_ABOUT in src/lib/env.ts).
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const { locale } = await params;
+  if (!SHOW_ABOUT) return {};
   const t = await getTranslations({ locale, namespace: "metadata" });
   const alternates = await buildAlternates("/about", locale);
   return {
@@ -36,6 +40,7 @@ const h2Style = {
 export default async function AboutPage({
   params,
 }: PageProps<"/[locale]/about">) {
+  if (!SHOW_ABOUT) notFound();
   const { locale } = await params;
   const t = await getTranslations("about");
   const tNav = await getTranslations("nav");

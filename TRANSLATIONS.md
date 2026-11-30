@@ -74,7 +74,7 @@ Sürümlerin diğer parçaları:
 
 | Dal | Ne için | Görünüş |
 |---|---|---|
-| `preview-development` | Geliştirme, denemeler, çoklu kurulumlar | Önizleme: DEV OPTIONS, sürümler, mağaza, projeler, ekip sayfaları, taslak yazılar açık |
+| `preview-development` | Geliştirme, denemeler, çoklu kurulumlar | Önizleme: DEV OPTIONS, sürümler, mağaza, projeler, ekip sayfaları, Hakkımızda, taslak yazılar açık |
 | `staging` | Canlının birebir kopyası: son kontrol, küçük düzeltmeler, sadeleştirme, SEO denetimi | Canlı gibi: canlıda kapalı olan her şey burada da kapalı (istisna: taslak yazılar, gözden geçirmek için) |
 | `main` | Canlı site (www.dscmarmara.com.tr) | Canlı |
 
@@ -187,6 +187,11 @@ açıklamalar `messages/*.json` → `metadata.*`'tan gelir (≤ ~160 karakter tu
   ekip bölümü, site haritasındaki ekip adresleri ve blog yazılarında yazar adından profile giden linkler de kalkar. Yazar
   adı, fotoğrafı, rolü ve yazının altındaki yazar kutusu kalır. Kod ve `src/data/members.json` yerinde.
   **Geri açmak için:** `SHOW_TEAM`'i `true` yap (ya da bayrağı kaldır), yayından sonra `npm run indexnow`.
+- **Hakkımızda sayfası kapalı** (`src/lib/env.ts` → `SHOW_ABOUT`). Önizlemede açık; staging'de ve canlıda `/about` 404.
+  Onunla birlikte menüdeki ve footer'daki "Hakkımızda" linki, footer'ın "Departmanlar" sütunu (linkleri `/about#…`'a
+  gidiyor), ana sayfadaki "hikâyemizi oku" linki ve site haritasındaki adres de kalkar. Ana sayfadaki departman kartları
+  kalır, sadece tıklanmaz. Kod yerinde.
+  **Geri açmak için:** `SHOW_ABOUT`'u `true` yap (ya da bayrağı kaldır), yayından sonra `npm run indexnow`.
 - **Üye rakamları (KPI) uydurma, şu an kapalı.** Veriler `src/data/members.json` → her üyenin `kpis` listesinde duruyor
   (örn. "16 DASHBOARDS") ama gösterilmiyor; profil sayfasında rakam şeridi de çizilmiyor. Gerçek rakamlar girilince
   `src/app/[locale]/team/[slug]/page.tsx`'teki `SHOW_KPIS`'i `true` yap, şerit geri gelir.
